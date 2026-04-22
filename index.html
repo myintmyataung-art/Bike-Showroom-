@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOTOMASTER | Premium Myanmar Showroom</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="play.css">
+</head>
+<body class="auth-locked">
+
+    <div id="authOverlay" class="overlay">
+        <div class="auth-card">
+            <div class="auth-toggle">
+                <button id="loginTab" class="active">ဝင်ရန် (Login)</button>
+                <button id="signupTab">အကောင့်ဖွင့်ရန်</button>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <h2>Welcome Back</h2>
+                <p>MOTO MASTER ဗော့လ်ထဲသို့ဝင်ပါ။</p>
+                <input type="email" placeholder="Email လိပ်စာ" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit" class="auth-btn">Vault ထဲသို့ဝင်မည်</button>
+            </form>
+
+            <form id="signupForm" class="auth-form hidden">
+                <h2>Create Account</h2>
+                <p>အလန်းဆုံးဆိုင်ကယ်များကိုကြည့်ရန်။</p>
+                <input type="text" placeholder="နာမည်အပြည့်အစုံ" required>
+                <input type="email" placeholder="Email လိပ်စာ" required>
+                <input type="password" placeholder="Password အသစ်" required>
+                <button type="submit" class="auth-btn">အကောင့်သစ်ဖွင့်မည်</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="mainContent" class="blurred">
+        <nav class="navbar">
+            <div class="logo">MOTO<span>MASTER</span></div>
+            <div class="nav-links">
+                <a href="#">Showroom</a>
+                <a href="#">Categories</a>
+                <a href="#">Contact Us</a>
+                <button class="logout-btn" onclick="logout()">ထွက်ရန်</button>
+            </div>
+        </nav>
+
+        <main class="container">
+            <h2 class="section-title">Latest & Featured Models</h2>
+            
+            <div class="category-tabs">
+                <button class="active">All Models</button>
+                <button>Sports</button>
+                <button>Cruiser</button>
+                <button>Adventure</button>
+            </div>
+
+            <div class="bike-grid">
+                
+                <div class="bike-card">
+                    <div class="badge neon-green">Kawasaki</div>
+                    <img src="https://i.pinimg.com/736x/f8/2e/cc/f82ecc470a99e80f190caef429962d1d.jpg" alt="Ninja H2R">
+                    <div class="bike-info">
+                        <h3>Ninja H2R (998cc)</h3>
+                        <p class="desc">The Ultimate Speed Machine</p>
+                        <div class="price">⭐ New</div>
+                        <button class="view-details-btn">View Full Specs</button>
+                    </div>
+                </div>
+
+                <div class="bike-card">
+                    <div class="badge neon-blue">Yamaha</div>
+                    <img src="https://i.pinimg.com/1200x/c3/39/40/c33940f80875fb2159970d2cca7d2940.jpg" alt="Yamaha R1">
+                    <div class="bike-info">
+                        <h3>YZF-R1M (998cc)</h3>
+                        <p class="desc">Racing-ready superbike</p>
+                        <div class="price">⭐ Popular</div>
+                        <button class="view-details-btn">View Full Specs</button>
+                    </div>
+                </div>
+
+                <div class="bike-card">
+                    <div class="badge neon-red">Hayabusa</div>
+                    <img src="https://i.pinimg.com/736x/13/d8/04/13d80408dcfc820fcd84aad799d7e7dd.jpg" alt="Hayabusa">
+                    <div class="bike-info">
+                        <h3>Hayabusa (1340cc)</h3>
+                        <p class="desc">Gritty large-scale war roots of speed</p>
+                        <div class="price">⭐ Legendary</div>
+                        <button class="view-details-btn">View Full Specs</button>
+                    </div>
+                </div>
+
+                <div class="bike-card">
+                    <div class="badge neon-white">BMW</div>
+                    <img src="https://i.pinimg.com/736x/a1/a3/55/a1a355a5103bbf3b5e4850876271a91b.jpg" alt="BMW S1000RR">
+                    <div class="bike-info">
+                        <h3>S1000RR (999cc)</h3>
+                        <p class="desc">Master of corners and tracks</p>
+                        <div class="price">⭐ Top Rated</div>
+                        <button class="view-details-btn">View Full Specs</button>
+                    </div>
+                </div>
+
+                <div class="bike-card">
+                    <div class="badge neon-red">Honda</div>
+                    <img src="https://i.pinimg.com/736x/eb/79/42/eb79423af188a3bf7f428da203b6f102.jpg" alt="Honda CBR1000RR">
+                    <div class="bike-info">
+                        <h3>CBR1000RR-R (999cc)</h3>
+                        <p class="desc">Boldly looking ahead to the track</p>
+                        <div class="price">⭐ Power</div>
+                        <button class="view-details-btn">View Full Specs</button>
+                    </div>
+                </div>
+
+                <div class="bike-card">
+                    <div class="badge neon-orange">Harley</div>
+                    <img src="https://i.pinimg.com/736x/2b/63/de/2b63ded22ed554044833be8f759f70ef.jpg" alt="Harley Iron 883">
+                    <div class="bike-info">
+                        <h3>Iron 883 (883cc)</h3>
+                        <p class="desc">The classic boots-on-the-ground Cruiser</p>
+                        <div class="price">⭐ Classic</div>
+                        <button class="view-details-btn">View Full Specs</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

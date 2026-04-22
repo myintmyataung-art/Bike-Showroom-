@@ -1,0 +1,186 @@
+:root {
+    --primary: #ff4500; /* Racing Orange */
+    --bg-dark: #0a0a0a;
+    --card-bg: #151515;
+    --text-light: #f4f4f4;
+    --font-orbitron: 'Orbitron', sans-serif;
+    --font-roboto: 'Roboto', sans-serif;
+    /* Neon Colors */
+    --neon-green: #00ff88;
+    --neon-blue: #0066ff;
+    --neon-red: #ff1a1a;
+    --neon-white: #ffffff;
+    --neon-orange: #ff8c00;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: var(--font-roboto);
+    overflow-x: hidden;
+}
+
+/* Auth Overlay & Card */
+.overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(10, 10, 10, 0.98);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.auth-card {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 0 25px rgba(255, 69, 0, 0.5);
+    border: 1px solid rgba(255, 69, 0, 0.2);
+}
+
+.auth-toggle {
+    display: flex;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #333;
+}
+
+.auth-toggle button {
+    flex: 1;
+    background: none;
+    border: none;
+    color: #888;
+    padding: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    font-family: var(--font-roboto);
+    text-transform: uppercase;
+}
+
+.auth-toggle button.active {
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary);
+}
+
+.auth-form { display: flex; flex-direction: column; gap: 15px; }
+.auth-form h2 { font-family: var(--font-orbitron); text-transform: uppercase; color: var(--primary); }
+.auth-form p { color: #888; font-size: 0.9rem; margin-bottom: 10px; }
+
+.auth-form input {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    background: #050505;
+    color: white;
+}
+
+.auth-btn {
+    background: var(--primary);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.auth-btn:hover { box-shadow: 0 0 15px var(--primary); }
+
+/* Main Content Styles */
+.blurred { filter: blur(15px); pointer-events: none; }
+.hidden { display: none; }
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 8%;
+    background: rgba(0,0,0,0.9);
+    border-bottom: 1px solid rgba(255, 69, 0, 0.2);
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+}
+
+.logo { font-family: var(--font-orbitron); font-size: 1.5rem; color: var(--text-light); }
+.logo span { color: var(--primary); }
+
+.nav-links { display: flex; gap: 20px; align-items: center; }
+.nav-links a { color: #ccc; text-decoration: none; font-size: 0.9rem; font-weight: 700; text-transform: uppercase; }
+.nav-links a:hover { color: white; }
+
+.logout-btn {
+    background: #333;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+/* Main Showroom Section */
+.container { padding: 100px 8% 60px; }
+.section-title { font-family: var(--font-orbitron); margin-bottom: 30px; border-left: 5px solid var(--primary); padding-left: 15px; text-transform: uppercase; }
+
+.category-tabs { display: flex; gap: 10px; margin-bottom: 40px; }
+.category-tabs button {
+    background: transparent; border: 1px solid #333; color: #888;
+    padding: 8px 20px; border-radius: 20px; cursor: pointer; transition: 0.3s;
+}
+.category-tabs button.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+/* The Bike Grid (Fixing image sizes) */
+.bike-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.bike-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.bike-card:hover { transform: translateY(-10px); }
+
+/* Badges with Neon Colors */
+.badge {
+    position: absolute; top: 15px; right: 15px;
+    font-size: 0.7rem; padding: 5px 12px; border-radius: 3px;
+    font-weight: 700; text-transform: uppercase; color: var(--bg-dark);
+}
+.badge.neon-green { background: var(--neon-green); box-shadow: 0 0 10px var(--neon-green); }
+.badge.neon-blue { background: var(--neon-blue); color: white; box-shadow: 0 0 10px var(--neon-blue); }
+.badge.neon-red { background: var(--neon-red); color: white; box-shadow: 0 0 10px var(--neon-red); }
+.badge.neon-white { background: var(--neon-white); box-shadow: 0 0 10px var(--neon-white); }
+.badge.neon-orange { background: var(--neon-orange); box-shadow: 0 0 10px var(--neon-orange); }
+
+/* Fixing Image Sizes */
+.bike-card img {
+    width: 100%;
+    height: 250px; /* Fixed height for consistency */
+    object-fit: cover; /* Ensures image covers area without stretching */
+}
+
+.bike-info { padding: 25px; text-align: center; }
+.bike-info h3 { font-family: var(--font-orbitron); font-size: 1.1rem; margin-bottom: 10px; }
+.desc { color: #888; font-size: 0.85rem; margin-bottom: 15px; height: 35px; /* Consistent height for desc text */}
+.price { font-size: 1.2rem; color: var(--primary); font-weight: bold; margin-bottom: 20px; }
+
+.view-details-btn {
+    width: 100%; padding: 12px;
+    background: transparent; border: 1px solid var(--primary); 
+    color: var(--primary); border-radius: 5px; cursor: pointer;
+    font-weight: 700; transition: 0.3s; text-transform: uppercase;
+}
+.view-details-btn:hover { background: var(--primary); color: white; }
